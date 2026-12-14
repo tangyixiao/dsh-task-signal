@@ -7,6 +7,7 @@ import http from 'node:http'
 import { createStore } from '../lib/store.js'
 import { createService } from '../lib/service.js'
 import { createHandler, refusal, BASE } from '../lib/routes.js'
+import { apply as applyPlugin } from '../lib/index.js'
 import { makeWav, validateWav, scaleWav, playerCommand } from '../lib/audio.js'
 function fixture(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'task-signal-test-'))
@@ -148,4 +149,38 @@ test('DSH 0.3.0 HostConnectionService uses isTrustedRequest and admit when reque
     null,
   )
   await new Promise(resolve => setImmediate(resolve))
+})
+
+test('apply activates on Cordis 4.2 where reading uninjected ctx.root throws', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'task-signal-apply-'))
+  const prevHome = process.env.DSH_HOME
+  process.env.DSH_HOME = dir
+  t.after(() => {
+    if (prevHome === undefined) delete process.env.DSH_HOME
+    else process.env.DSH_HOME = prevHome
+    fs.rmSync(dir, { recursive: true, force: true })
+  })
+  const events = []
+  const routes = []
+  const disposers = []
+  const ctx = {
+    get root() { throw new Error('cannot get property "root" without inject') },
+    get() { return undefined },
+    effect(fn) { const d = fn(); if (typeof d === 'function') disposers.push(d) },
+    on(name, listener) { events.push(name); return () => {} },
+    inject(deps, cb) {
+      assert.deepEqual(deps, ['webServer', 'connection'])
+      cb({
+        get() { return undefined },
+        effect(fn) { const d = fn(); if (typeof d === 'function') disposers.push(d) },
+        webServer: { register(route) { routes.push(route); return () => {} } },
+      })
+    },
+    logger: { info() {}, warn() {} },
+  }
+  applyPlugin(ctx)
+  t.after(() => disposers.forEach(d => d()))
+  assert.deepEqual(events, ['session/event', 'session/disposed'])
+  assert.equal(routes.length, 1)
+  assert.equal(routes[0].path, BASE)
 })
