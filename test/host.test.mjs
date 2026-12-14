@@ -139,5 +139,13 @@ test('DSH 0.3.0 HostConnectionService uses isTrustedRequest and admit when reque
   assert.equal(admits, 0)
   assert.equal(refusal(req, { isTrustedRequest: () => true, admit: () => ({ rejection: 401 }) }), 401)
   assert.equal(refusal(req, { isTrustedRequest: () => true, admit: () => ({ peer: { principal: { kind: 'guest' } } }) }), 403)
+  assert.equal(
+    refusal(
+      req,
+      { isTrustedRequest: () => true, admit: () => { throw new Error('cannot get property "connection.authentication" without inject') } },
+      { authenticate: () => ({ peer: { principal: { kind: 'owner' } } }) },
+    ),
+    null,
+  )
   await new Promise(resolve => setImmediate(resolve))
 })
