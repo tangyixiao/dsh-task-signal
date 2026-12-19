@@ -1,3 +1,7 @@
+# 0.1.6 — DSH 0.3.0-rc.4 compatibility
+
+- Allow Task Signal to load on DSH 0.3.0-rc.4 while retaining 0.2.2-rc.3, 0.2.2-rc.5, 0.3.0-rc.2 and 0.3.0-rc.3 support.
+
 # 0.1.5 — DSH 0.3.0-rc.3 compatibility
 
 - Allow Task Signal to load on DSH 0.3.0-rc.3 while retaining 0.2.2-rc.3, 0.2.2-rc.5 and 0.3.0-rc.2 support.
