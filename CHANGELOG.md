@@ -1,3 +1,8 @@
+# 0.1.8 — DSH 0.4.0-rc.1 compatibility
+
+- Allow Task Signal to load on DSH 0.4.0-rc.1 (Cordis 4.3.0) while retaining 0.2.2-rc.3, 0.2.2-rc.5, 0.3.0-rc.2, 0.3.0-rc.3, 0.3.0-rc.4 and 0.3.0-rc.5 support.
+- Support Cordis 4.3.0 `connection:authentication` colon service key fallback alongside legacy `connection.authentication` in HTTP route authentication.
+
 # 0.1.7 — DSH 0.3.0-rc.5 compatibility
 
 - Allow Task Signal to load on DSH 0.3.0-rc.5 while retaining 0.2.2-rc.3, 0.2.2-rc.5, 0.3.0-rc.2, 0.3.0-rc.3 and 0.3.0-rc.4 support.
