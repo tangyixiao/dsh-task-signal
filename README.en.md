@@ -45,7 +45,7 @@ The feature cards are explanatory illustrations; this screenshot shows the runni
 | --- | --- |
 | Source version | `0.1.8` · [package.json](package.json) |
 | Distribution | [npm](https://www.npmjs.com/package/dsh-task-signal) · [Releases](https://github.com/tangyixiao/dsh-task-signal/releases) |
-| DSH | `0.2.2-rc.3 \|\| 0.2.2-rc.5 \|\| 0.3.0-rc.2 \|\| 0.3.0-rc.3 \|\| 0.3.0-rc.4 \|\| 0.3.0-rc.5 \|\| 0.4.0-rc.1` |
+| DSH | `0.2.2-rc.3 \|\| 0.2.2-rc.5 \|\| 0.3.0-rc.2 \|\| 0.3.0-rc.3 \|\| 0.3.0-rc.4 \|\| 0.3.0-rc.5 \|\| 0.4.0-rc.1 \|\| 0.4.0-rc.2` |
 | Node.js | `^22.19.0 \|\| >=24.0.0` |
 | Device evidence | Windows native playback, DSH installation/loading, settings and previews tested; native macOS/Linux audio devices remain unverified |
 | Development | [Open issues](https://github.com/tangyixiao/dsh-task-signal/issues?q=is%3Aissue+is%3Aopen) · [CI](https://github.com/tangyixiao/dsh-task-signal/actions) |

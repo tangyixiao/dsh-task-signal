@@ -45,7 +45,7 @@ dsh plugin --profile web add dsh-task-signal@0.1.8
 | --- | --- |
 | 源码版本 | `0.1.8` · 以 [package.json](package.json) 为准 |
 | 分发方式 | [npm](https://www.npmjs.com/package/dsh-task-signal) · [Releases](https://github.com/tangyixiao/dsh-task-signal/releases) |
-| DSH | `0.2.2-rc.3 \|\| 0.2.2-rc.5 \|\| 0.3.0-rc.2 \|\| 0.3.0-rc.3 \|\| 0.3.0-rc.4 \|\| 0.3.0-rc.5 \|\| 0.4.0-rc.1` |
+| DSH | `0.2.2-rc.3 \|\| 0.2.2-rc.5 \|\| 0.3.0-rc.2 \|\| 0.3.0-rc.3 \|\| 0.3.0-rc.4 \|\| 0.3.0-rc.5 \|\| 0.4.0-rc.1 \|\| 0.4.0-rc.2` |
 | Node.js | `^22.19.0 \|\| >=24.0.0` |
 | 实机依据 | Windows 系统播放、DSH 安装/加载、设置保存和试听已验证；macOS/Linux 原生音频仍待设备验证 |
 | 开发状态 | [Open issues](https://github.com/tangyixiao/dsh-task-signal/issues?q=is%3Aissue+is%3Aopen) · [CI](https://github.com/tangyixiao/dsh-task-signal/actions) |
