@@ -1,6 +1,6 @@
 {
   "name": "dsh-task-signal",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "displayName": "任务提示音 · Task Signal",
   "description": "DSH task completion sounds: native background playback, event controls, persistent settings and quiet subagents.",
   "type": "module",
